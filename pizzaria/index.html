@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pizzaria Forno Bella: massa artesanal, ingredientes frescos e pizzas assadas em forno a lenha.">
+    <title>Pizzaria Forno Bella | Pizza de verdade, feita na hora</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="cabecalho">
+        <a class="logo" href="#inicio" aria-label="Pizzaria Forno Bella - início">
+            <span class="logo-icone">🍕</span>
+            <span>Forno <strong>Bella</strong></span>
+        </a>
+
+        <input type="checkbox" id="menu-toggle" class="menu-toggle">
+
+        <label for="menu-toggle" class="menu-icone" aria-label="Abrir ou fechar menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+
+        <nav class="navegacao">
+            <ul>
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#sobre">Nossa história</a></li>
+                <li><a href="#cardapio">Cardápio</a></li>
+                <li><a href="#contato">Contato</a></li>
+                <li><a href="#carrinho" class="link-carrinho">🛒 Ver carrinho</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="hero" id="inicio">
+            <div class="hero-conteudo">
+                <p class="destaque">MASSA ARTESANAL, FORNO A LENHA</p>
+                <h1>A pizza que faz a mesa ficar mais feliz.</h1>
+
+                <p class="hero-texto">
+                    Massa de fermentação lenta, ingredientes frescos e muito queijo. Peça para viagem, entrega ou venha comer em família.
+                </p>
+
+                <a href="#cardapio" class="botao">Ver cardápio</a>
+            </div>
+
+            <div class="hero-imagem">
+                <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1000&q=80"
+                    alt="Pizza quentinha recém-saída do forno" loading="eager">
+            </div>
+        </section>
+
+        <section class="sobre secao" id="sobre">
+            <div class="sobre-imagem">
+                <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=900&q=80"
+                    alt="Salão aconchegante da pizzaria" loading="lazy">
+            </div>
+
+            <div class="sobre-conteudo">
+                <p class="subtitulo">UM POUCO SOBRE NÓS</p>
+
+                <h2>Tradição italiana, sabor de casa.</h2>
+
+                <p>
+                    A Forno Bella nasceu da vontade de servir pizza de verdade: massa descansada por 48 horas,
+                    molho de tomate feito na casa e coberturas selecionadas.
+                </p>
+
+                <p>
+                    Seja um jantar em família, um encontro com amigos ou aquela noite de domingo sem vontade de cozinhar,
+                    temos uma pizza para o seu momento.
+                </p>
+
+                <a href="#contato" class="link-destaque">Venha nos conhecer →</a>
+            </div>
+        </section>
+
+        <section class="cardapio secao" id="cardapio">
+
+            <div class="titulo-secao">
+                <p class="subtitulo">FEITO COM CAPRICHO</p>
+                <h2>Nossas pizzas mais pedidas</h2>
+                <p>Escolha a sua favorita e peça agora mesmo.</p>
+            </div>
+
+            <div class="produtos">
+
+                <article class="produto">
+                    <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=700&q=80"
+                        alt="Pizza Margherita com manjericão" loading="lazy">
+
+                    <div class="produto-info">
+                        <h3>Margherita</h3>
+                        <p>Molho de tomate, muçarela de búfala, manjericão fresco e azeite.</p>
+
+                        <span class="preco">R$ 42,00</span>
+
+                        <button type="button" class="botao">🛒 Adicionar ao carrinho</button>
+                    </div>
+                </article>
+
+                <article class="produto">
+                    <img src="https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&fit=crop&w=700&q=80"
+                        alt="Pizza de calabresa fatiada" loading="lazy">
+
+                    <div class="produto-info">
+                        <h3>Calabresa Acebolada</h3>
+                        <p>Calabresa fatiada, cebola, muçarela e orégano.</p>
+
+                        <span class="preco">R$ 46,00</span>
+
+                        <button type="button" class="botao">🛒 Adicionar ao carrinho</button>
+                    </div>
+                </article>
+
+                <article class="produto">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=80"
+                        alt="Pizza completa com legumes e queijo" loading="lazy">
+
+                    <div class="produto-info">
+                        <h3>Especial da Casa</h3>
+                        <p>Muçarela, tomate, pimentão, azeitonas e queijo gratinado.</p>
+
+                        <span class="preco">R$ 52,00</span>
+
+                        <button type="button" class="botao">🛒 Adicionar ao carrinho</button>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="carrinho secao" id="carrinho">
+
+            <div class="titulo-secao">
+                <p class="subtitulo">SEU PEDIDO</p>
+                <h2>Meu carrinho 🛒</h2>
+                <p>Confira as pizzas escolhidas.</p>
+            </div>
+
+            <div class="carrinho-conteudo">
+                <p>Seu carrinho está vazio no momento.</p>
+                <a href="#cardapio" class="botao">Voltar ao cardápio</a>
+            </div>
+
+        </section>
+
+        <section class="convite">
+            <div>
+                <p class="subtitulo">BATEU A FOME?</p>
+                <h2>Uma pizza quentinha te espera.</h2>
+            </div>
+
+            <a href="#contato" class="botao botao-claro">Fale com a gente</a>
+        </section>
+
+        <section class="contato secao" id="contato">
+
+            <div class="titulo-secao">
+                <p class="subtitulo">VAMOS CONVERSAR?</p>
+                <h2>Entre em contato</h2>
+                <p>Reservas, dúvidas ou encomendas: envie sua mensagem!</p>
+            </div>
+
+            <form class="formulario" action="mailto:contato@fornobella.com" method="post" enctype="text/plain">
+
+                <label for="nome">Seu nome</label>
+                <input type="text" id="nome" name="nome" placeholder="Digite seu nome" required>
+
+                <label for="email">Seu e-mail</label>
+                <input type="email" id="email" name="email" placeholder="seuemail@exemplo.com" required>
+
+                <label for="mensagem">Mensagem</label>
+                <textarea id="mensagem" name="mensagem" rows="4" placeholder="Escreva sua mensagem..." required></textarea>
+
+                <button type="submit" class="botao">Enviar mensagem</button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer class="rodape">
+        <a class="logo logo-rodape" href="#inicio">🍕 Forno <strong>Bella</strong></a>
+
+        <p>Pizza de verdade, feita na hora.</p>
+
+        <p class="copyright">© 2026 Pizzaria Forno Bella. Projeto acadêmico de Desenvolvimento Web.</p>
+    </footer>
+
+    <script>
+        // Fecha o menu mobile ao clicar em um link
+        document.querySelectorAll('.navegacao a').forEach(function (link) {
+            link.addEventListener('click', function () {
+                document.getElementById('menu-toggle').checked = false;
+            });
+        });
+    </script>
+
+</body>
+</html>

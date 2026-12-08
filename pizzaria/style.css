@@ -1,0 +1,705 @@
+/* =========================================================
+   Pizzaria Forno Bella — abordagem MOBILE-FIRST
+   Base = celular. Media Queries (min-width) ampliam o layout:
+     - 600px  → celular grande / tablet pequeno
+     - 768px  → tablet (menu horizontal)
+     - 1024px → desktop
+     - 1280px → telas grandes
+   ========================================================= */
+
+/* ---------- Variáveis de cor ---------- */
+:root {
+    --vermelho: #b8261b;
+    --vermelho-escuro: #8f1d14;
+    --carvao: #2a1a15;
+    --creme: #fff8ef;
+    --creme-escuro: #f6e9d6;
+    --dourado: #e8a33d;
+    --verde: #3f6b3a;
+    --texto: #3a2a24;
+    --texto-suave: #6b564c;
+}
+
+/* ---------- Configurações gerais ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--texto);
+    background-color: var(--creme);
+    line-height: 1.6;
+}
+
+img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+    background-color: var(--creme-escuro); /* aparece enquanto a imagem carrega */
+}
+
+a {
+    text-decoration: none;
+}
+
+/* ---------- Cabeçalho (mobile) ---------- */
+.cabecalho {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    width: 100%;
+    min-height: 68px;
+    padding: 10px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--carvao);
+    color: var(--creme);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--creme);
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.logo strong {
+    color: var(--dourado);
+}
+
+.logo-icone {
+    font-size: 1.5rem;
+}
+
+/* Checkbox escondido, mas ainda acessível por teclado */
+.menu-toggle {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.menu-toggle:focus-visible + .menu-icone {
+    outline: 2px solid var(--dourado);
+    outline-offset: 2px;
+}
+
+.menu-icone {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 8px;
+    cursor: pointer;
+}
+
+.menu-icone span {
+    width: 27px;
+    height: 3px;
+    border-radius: 3px;
+    background-color: var(--creme);
+    transition: transform 0.3s, opacity 0.3s;
+}
+
+/* Ícone vira "X" quando o menu está aberto */
+.menu-toggle:checked + .menu-icone span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.menu-toggle:checked + .menu-icone span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle:checked + .menu-icone span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Menu mobile: escondido por padrão, abre como painel */
+.navegacao {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: 18px 5% 24px;
+    background-color: var(--carvao);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.menu-toggle:checked ~ .navegacao {
+    display: block;
+}
+
+.navegacao ul {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    list-style: none;
+}
+
+.navegacao li {
+    white-space: nowrap;
+}
+
+.navegacao a {
+    color: var(--creme);
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.navegacao a:hover {
+    color: var(--dourado);
+}
+
+.link-carrinho {
+    display: inline-block;
+    padding: 9px 14px;
+    border-radius: 5px;
+    background-color: var(--vermelho);
+    color: #fff !important;
+    line-height: 1;
+}
+
+.link-carrinho:hover {
+    background-color: var(--vermelho-escuro);
+}
+
+/* ---------- Hero (mobile: coluna) ---------- */
+.hero {
+    padding: 45px 5%;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    background-color: var(--creme-escuro);
+}
+
+.hero-conteudo {
+    max-width: 540px;
+}
+
+.destaque,
+.subtitulo {
+    margin-bottom: 12px;
+    color: var(--vermelho);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    margin-bottom: 18px;
+    color: var(--carvao);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 2.2rem;
+    line-height: 1.12;
+}
+
+.hero-texto {
+    max-width: 480px;
+    margin-bottom: 26px;
+    color: var(--texto-suave);
+    font-size: 0.98rem;
+}
+
+.hero-imagem {
+    width: 100%;
+}
+
+.hero-imagem img {
+    height: 240px;
+    border-radius: 12px;
+    box-shadow: 8px 8px 0 var(--dourado);
+}
+
+/* ---------- Botões ---------- */
+.botao {
+    display: inline-block;
+    border: none;
+    border-radius: 5px;
+    padding: 13px 23px;
+    background-color: var(--vermelho);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.botao:hover {
+    background-color: var(--vermelho-escuro);
+    transform: translateY(-2px);
+}
+
+.botao:focus-visible,
+.formulario input:focus-visible,
+.formulario textarea:focus-visible {
+    outline: 3px solid var(--dourado);
+    outline-offset: 2px;
+}
+
+/* ---------- Seções gerais ---------- */
+.secao {
+    padding: 60px 5%;
+}
+
+.sobre {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    background-color: var(--creme);
+}
+
+.sobre-imagem img {
+    height: 250px;
+    border-radius: 10px;
+}
+
+.sobre-conteudo {
+    max-width: 540px;
+}
+
+.sobre h2,
+.titulo-secao h2,
+.convite h2 {
+    margin-bottom: 16px;
+    color: var(--carvao);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.85rem;
+    line-height: 1.2;
+}
+
+.sobre-conteudo p:not(.subtitulo) {
+    margin-bottom: 14px;
+    color: var(--texto-suave);
+}
+
+.link-destaque {
+    display: inline-block;
+    margin-top: 10px;
+    color: var(--vermelho);
+    font-weight: 700;
+}
+
+.link-destaque:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Cardápio (mobile: 1 coluna) ---------- */
+.cardapio {
+    background-color: var(--creme-escuro);
+}
+
+.titulo-secao {
+    max-width: 650px;
+    margin: 0 auto 36px;
+    text-align: center;
+}
+
+.titulo-secao > p:last-child {
+    color: var(--texto-suave);
+}
+
+.produtos {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 22px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.produto {
+    overflow: hidden;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 5px 18px rgba(42, 26, 21, 0.1);
+    transition: transform 0.3s;
+}
+
+.produto:hover {
+    transform: translateY(-6px);
+}
+
+.produto img {
+    height: 220px;
+}
+
+.produto-info {
+    padding: 22px;
+}
+
+.produto h3 {
+    margin-bottom: 8px;
+    color: var(--carvao);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.35rem;
+}
+
+.produto-info p {
+    color: var(--texto-suave);
+    font-size: 0.95rem;
+}
+
+.preco {
+    display: block;
+    margin: 14px 0;
+    color: var(--verde);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.produto .botao {
+    width: 100%;
+}
+
+/* ---------- Carrinho ---------- */
+.carrinho {
+    background-color: var(--creme);
+    text-align: center;
+}
+
+.carrinho-conteudo {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 28px 20px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 5px 18px rgba(42, 26, 21, 0.1);
+}
+
+.carrinho-conteudo p {
+    margin-bottom: 20px;
+    color: var(--texto-suave);
+}
+
+/* ---------- Chamada para ação (mobile: coluna) ---------- */
+.convite {
+    padding: 45px 5%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    background-color: var(--vermelho);
+}
+
+.convite .subtitulo {
+    color: #ffd9a0;
+}
+
+.convite h2 {
+    max-width: 650px;
+    margin-bottom: 0;
+    color: var(--creme);
+}
+
+.botao-claro {
+    flex-shrink: 0;
+    background-color: var(--creme);
+    color: var(--vermelho-escuro);
+}
+
+.botao-claro:hover {
+    background-color: var(--creme-escuro);
+}
+
+/* ---------- Formulário ---------- */
+.contato {
+    background-color: var(--creme-escuro);
+}
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.formulario label {
+    margin-top: 8px;
+    color: var(--carvao);
+    font-weight: 700;
+}
+
+.formulario input,
+.formulario textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d8c4ad;
+    border-radius: 5px;
+    background-color: #fff;
+    color: var(--texto);
+    font: inherit;
+}
+
+.formulario input:focus,
+.formulario textarea:focus {
+    border-color: var(--vermelho);
+}
+
+.formulario textarea {
+    resize: vertical;
+}
+
+.formulario button {
+    width: 100%;
+    margin-top: 12px;
+}
+
+/* ---------- Rodapé ---------- */
+.rodape {
+    padding: 35px 5%;
+    text-align: center;
+    background-color: var(--carvao);
+    color: #eadfd5;
+}
+
+.logo-rodape {
+    justify-content: center;
+    margin-bottom: 8px;
+}
+
+.copyright {
+    margin-top: 18px;
+    color: #cbb8a8;
+    font-size: 0.85rem;
+}
+
+
+/* =========================================================
+   MEDIA QUERIES
+   ========================================================= */
+
+/* ---------- Celular grande / tablet pequeno (≥ 600px) ---------- */
+@media (min-width: 600px) {
+    .hero h1 {
+        font-size: 2.7rem;
+    }
+
+    .hero-imagem img {
+        height: 320px;
+        box-shadow: 12px 12px 0 var(--dourado);
+    }
+
+    .sobre-imagem img {
+        height: 320px;
+    }
+
+    .sobre h2,
+    .titulo-secao h2,
+    .convite h2 {
+        font-size: 2.1rem;
+    }
+
+    /* Cardápio em 2 colunas */
+    .produtos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* O 3º cartão (sozinho na linha) ocupa a largura toda */
+    .produto:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+
+    .formulario button {
+        width: auto;
+        align-self: flex-start;
+    }
+}
+
+/* ---------- Tablet (≥ 768px): menu horizontal ---------- */
+@media (min-width: 768px) {
+    .cabecalho {
+        min-height: 78px;
+        padding: 15px 6%;
+    }
+
+    .logo {
+        font-size: 1.4rem;
+    }
+
+    /* Esconde o botão hambúrguer e mostra o menu na linha */
+    .menu-icone {
+        display: none;
+    }
+
+    .navegacao {
+        display: block;
+        position: static;
+        width: auto;
+        padding: 0;
+        background: none;
+        border: none;
+    }
+
+    .navegacao ul {
+        flex-direction: row;
+        align-items: center;
+        gap: 22px;
+    }
+
+    .secao {
+        padding: 75px 6%;
+    }
+
+    .hero,
+    .convite {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+    .convite {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 30px;
+    }
+
+    /* "Sobre" lado a lado */
+    .sobre {
+        flex-direction: row;
+        align-items: center;
+        gap: 40px;
+    }
+
+    .sobre-imagem,
+    .sobre-conteudo {
+        flex: 1;
+    }
+
+    .produto img {
+        height: 200px;
+    }
+}
+
+/* ---------- Desktop (≥ 1024px) ---------- */
+@media (min-width: 1024px) {
+    .cabecalho {
+        padding-left: 7%;
+        padding-right: 7%;
+    }
+
+    .navegacao ul {
+        gap: 30px;
+    }
+
+    /* Hero lado a lado */
+    .hero {
+        min-height: 570px;
+        padding: 65px 7%;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 50px;
+    }
+
+    .hero-conteudo {
+        flex: 1;
+    }
+
+    .hero h1 {
+        font-size: 3.4rem;
+    }
+
+    .hero-texto {
+        font-size: 1.05rem;
+    }
+
+    .hero-imagem {
+        flex: 1;
+        max-width: 520px;
+    }
+
+    .hero-imagem img {
+        height: 390px;
+        box-shadow: 15px 15px 0 var(--dourado);
+    }
+
+    .secao {
+        padding: 85px 7%;
+    }
+
+    .sobre {
+        gap: 65px;
+    }
+
+    .sobre-imagem img {
+        height: 390px;
+    }
+
+    .sobre h2,
+    .titulo-secao h2,
+    .convite h2 {
+        font-size: 2.3rem;
+    }
+
+    /* Cardápio em 3 colunas */
+    .produtos {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+    }
+
+    .produto:last-child:nth-child(odd) {
+        grid-column: auto;
+    }
+
+    .produto img {
+        height: 230px;
+    }
+
+    .produto-info p {
+        min-height: 52px;
+    }
+
+    .convite {
+        padding: 55px 7%;
+    }
+}
+
+/* ---------- Telas grandes (≥ 1280px) ---------- */
+@media (min-width: 1280px) {
+    .hero,
+    .secao,
+    .convite,
+    .cabecalho,
+    .rodape {
+        padding-left: 10%;
+        padding-right: 10%;
+    }
+}
+
+/* ---------- Celulares muito pequenos (≤ 360px) ---------- */
+@media (max-width: 360px) {
+    .logo {
+        font-size: 1.05rem;
+    }
+
+    .hero h1 {
+        font-size: 1.9rem;
+    }
+
+    .botao {
+        padding: 12px 18px;
+        font-size: 0.95rem;
+    }
+}
+
+/* ---------- Acessibilidade: reduz animações se o usuário preferir ---------- */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+}
